@@ -1,5 +1,4 @@
-https://sourceware.org/bugzilla/show_bug.cgi?id=20568
-https://sourceware.org/bugzilla/show_bug.cgi?id=20677
-https://sourceware.org/bugzilla/show_bug.cgi?id=20860
-https://sourceware.org/bugzilla/show_bug.cgi?id=21092
-https://sourceware.org/bugzilla/show_bug.cgi?id=21093
+Why we cannot use mbsnrtowcs() to detect incomplete multibyte sequence:
+1) does not change *src when dest is NULL
+2) returns number of wcs converted successfully
+Therefore we call mblen(s,MB_CUR_MAX) repeatedly util it returns -1.
