@@ -2,3 +2,11 @@ Why we cannot use mbsnrtowcs() to detect incomplete multibyte sequence:
 1) does not change *src when dest is NULL
 2) returns number of wcs converted successfully
 Therefore we call mblen(s,MB_CUR_MAX) repeatedly util it returns -1.
+
+======================================================================
+
+perl -C2 -le 'print pack("U0W*", hex("d0"), hex("81"))'
+perl -Mutf8 -le 'print join " ", unpack("U0(H2)*", pack("U", ord "Ё"))'
+perl -Mutf8 -le 'print sprintf"U+%04x",ord "№"' # print Unicode code point
+perl -le 'print sprintf"U+%04x",ord pack("U0W*", hex("d0"), hex("81"))' # convert from UTF-8 to Unicode code point
+perl -C -e 'print chr 0x044f' # convert Unicode code point to printable character
